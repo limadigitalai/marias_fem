@@ -27,11 +27,14 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: var(--spacing-md);
 }
 
 .site-nav ul {
     display: flex;
     gap: var(--spacing-md);
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
 .site-nav a {
@@ -39,16 +42,47 @@ body {
     color: var(--color-text);
     font-weight: 500;
     transition: color 0.3s ease;
+    font-size: 0.95rem;
 }
 
-.site-nav a:hover {
-    color: var(--color-primary);
+.site-nav a:hover,
+.site-nav a.active {
+    color: var(--color-primary-dark);
+}
+
+.site-nav .logo h1 {
+    font-size: 1.8rem;
+    margin: 0;
+    color: var(--color-primary-dark);
+    font-family: var(--font-family-heading);
+}
+
+.site-nav .logo a {
+    text-decoration: none;
 }
 
 /* Main Content */
 main {
     flex: 1;
     padding: var(--spacing-lg) 0;
+}
+
+/* Hero Section */
+.hero {
+    padding: var(--spacing-lg) 0;
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    color: var(--color-primary-dark);
+    margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--color-text-light);
+    font-size: 1.1rem;
 }
 
 /* Footer */
@@ -62,6 +96,51 @@ main {
     font-size: 0.9rem;
 }
 
+.footer-links {
+    margin-bottom: 2rem;
+}
+
+.footer-links a {
+    margin: 0 10px;
+    color: var(--color-text);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: var(--color-primary-dark);
+}
+
+.disclaimer-medical {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 1rem;
+    border-top: 1px solid #ddd;
+}
+
+.disclaimer-medical p {
+    font-size: 0.8rem;
+    color: #777;
+    margin: 0;
+}
+
+.copyright {
+    margin-top: 1rem;
+}
+
+/* Utility Classes */
+.mt-0 { margin-top: 0; }
+.mt-1 { margin-top: var(--spacing-xs); }
+.mt-2 { margin-top: var(--spacing-sm); }
+.mt-3 { margin-top: var(--spacing-md); }
+.mt-4 { margin-top: var(--spacing-lg); }
+
+.mb-0 { margin-bottom: 0; }
+.mb-1 { margin-bottom: var(--spacing-xs); }
+.mb-2 { margin-bottom: var(--spacing-sm); }
+.mb-3 { margin-bottom: var(--spacing-md); }
+.mb-4 { margin-bottom: var(--spacing-lg); }
+
 /* Responsive */
 @media (max-width: 768px) {
     .site-header .container {
@@ -71,7 +150,6 @@ main {
 
     .site-nav ul {
         gap: var(--spacing-sm);
-        flex-wrap: wrap;
         justify-content: center;
     }
 }
