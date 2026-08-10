@@ -11,14 +11,14 @@
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://mariasstore.com/ciclo-hormonios.html">
+    <meta property="og:url" content="https://mariasloja.com/ciclo-hormonios.html">
     <meta property="og:title" content="Ciclo Menstrual e Hormônios - Entenda as 4 Fases | Marias Store">
     <meta property="og:description" content="Entenda as 4 fases do ciclo menstrual e como os hormônios influenciam sua energia e humor.">
     <meta property="og:image" content="https://placehold.co/1200x630/F7CAC9/333333?text=Marias+Store">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://mariasstore.com/ciclo-hormonios.html">
+    <meta property="twitter:url" content="https://mariasloja.com/ciclo-hormonios.html">
     <meta property="twitter:title" content="Ciclo Menstrual e Hormônios - Entenda as 4 Fases | Marias Store">
     <meta property="twitter:description" content="Entenda as 4 fases do ciclo menstrual e como os hormônios influenciam sua energia e humor.">
     <meta property="twitter:image" content="https://placehold.co/1200x630/F7CAC9/333333?text=Marias+Store">
@@ -26,18 +26,13 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
 
     <!-- Import CSS -->
-    <script type="module">
-        import './src/css/variables.css'
-        import './src/css/reset.css'
-        import './src/css/typography.css'
-        import './src/css/layout.css'
-        import './src/css/components.css'
-    </script>
+    <script type="module" src="/src/styles.js"></script>
+    <script type="module" src="/src/cycle-calculator.js"></script>
     <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7906244078489303" crossorigin="anonymous"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8164473098759353" crossorigin="anonymous"></script>
 </head>
 
 <body>
@@ -76,6 +71,66 @@
                     nosso corpo passa por uma verdadeira montanha-russa química durante os cerca de 28 dias do ciclo.
                     Entender essas fases é a chave para o autoconhecimento e para melhorar a produtividade e o
                     bem-estar.</p>
+
+                <!-- Interactive Cycle Calculator -->
+                <div class="calculator-card">
+                    <h3 class="calculator-title">Calculadora de Ciclo e Período Fértil</h3>
+                    <p class="calculator-desc">Planeje sua rotina e entenda o ritmo natural do seu corpo. Insira a data do início da última menstruação e a duração média do ciclo.</p>
+                    <form id="fertility-form" class="calculator-form">
+                        <div class="form-group">
+                            <label for="last-period">Início da Última Menstruação</label>
+                            <input type="date" id="last-period" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cycle-length">Duração Média do Ciclo (dias)</label>
+                            <input type="number" id="cycle-length" min="21" max="45" value="28" required>
+                        </div>
+                        <div class="calculator-submit-container">
+                            <button type="submit" class="btn btn-primary">Calcular Período Fértil</button>
+                        </div>
+                    </form>
+                    
+                    <div id="calc-results" class="calculator-results">
+                        <div class="results-grid">
+                            <div class="result-item">
+                                <div class="result-item-title">Próxima Menstruação</div>
+                                <div id="res-next-period" class="result-item-value">-</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-item-title">Dia da Ovulação</div>
+                                <div id="res-ovulation" class="result-item-value highlight">-</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-item-title">Período Fértil Estimado</div>
+                                <div id="res-fertile-window" class="result-item-value">-</div>
+                            </div>
+                        </div>
+                        
+                        <div class="timeline-container">
+                            <h4 class="timeline-title">Fases Estimadas do seu Ciclo</h4>
+                            <div id="timeline-bar" class="timeline-bar"></div>
+                            <div class="timeline-legend">
+                                <div class="legend-item">
+                                    <div class="legend-color segment-menstruation"></div>
+                                    <span>Fluxo Menstrual</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color segment-follicular"></div>
+                                    <span>Fase Folicular</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color segment-fertile"></div>
+                                    <span>Período Fértil</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color segment-luteal"></div>
+                                    <span>Fase Lútea</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <p>Abaixo, detalhamos o que acontece em cada etapa do seu mês:</p>
 
                 <h2>1. Fase Menstrual (O Início)</h2>
@@ -107,7 +162,7 @@
 
                 <div class="info-box info-box-warning">
                     <p><strong>Como você se sente:</strong> A libido costuma estar no ponto mais alto. Você pode
-                        sentir-se mais atraente e comunicativa. Algumas mulheres sentem uma leve pontada em um dos lado do abdômen (dor da ovulação).</p>
+                        sentir-se mais atraente e comunicativa. Algumas mulheres sentem uma leve pontada em um dos lados do abdômen (dor da ovulação).</p>
                     <p><strong>Dica de Bem-estar:</strong> Se você monitora sua fertilidade, observe o "muco cervical", que nesta fase fica com aspecto de clara de ovo, facilitando a mobilidade dos espermatozoides.</p>
                 </div>
 
@@ -125,7 +180,7 @@
                 <div class="section-conclusion">
                     <h3>Conclusão: O Ciclo como Bússola</h3>
                     <p>Em vez de lutar contra as variações de humor e energia, use esse conhecimento a seu favor. Ao
-                        mapear seu ciclo no mariasstore.com, você descobre que não é "instável", mas sí cíclica e em
+                        mapear seu ciclo no mariasloja.com, você descobre que não é "instável", mas sim cíclica e em
                         sintonia com a biologia feminina.</p>
 
                     <div class="legal-notice legal-notice-warning">

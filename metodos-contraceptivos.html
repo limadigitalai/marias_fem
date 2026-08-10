@@ -12,7 +12,7 @@
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://mariasstore.com/metodos-contraceptivos.html">
+    <meta property="og:url" content="https://mariasloja.com/metodos-contraceptivos.html">
     <meta property="og:title" content="Métodos Contraceptivos - Guia Completo | Marias Store">
     <meta property="og:description"
         content="Guia completo sobre métodos contraceptivos: Pílula, DIU, Implantes e mais.">
@@ -20,7 +20,7 @@
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://mariasstore.com/metodos-contraceptivos.html">
+    <meta property="twitter:url" content="https://mariasloja.com/metodos-contraceptivos.html">
     <meta property="twitter:title" content="Métodos Contraceptivos - Guia Completo | Marias Store">
     <meta property="twitter:description"
         content="Guia completo sobre métodos contraceptivos: Pílula, DIU, Implantes e mais.">
@@ -30,19 +30,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Playfair+Display:wght@400;700;900&display=swap"
         rel="stylesheet">
 
     <!-- Import CSS -->
-    <script type="module">
-        import './src/css/variables.css'
-        import './src/css/reset.css'
-        import './src/css/typography.css'
-        import './src/css/layout.css'
-        import './src/css/components.css'
-    </script>
+    <script type="module" src="/src/styles.js"></script>
+    <script type="module" src="/src/contraceptive-tool.js"></script>
     <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7906244078489303"
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8164473098759353"
         crossorigin="anonymous"></script>
 </head>
 
@@ -86,6 +81,32 @@
                 <p>Neste guia, analisamos as principais alternativas para ajudar você a conversar com seu ginecologista
                     sobre a melhor escolha para o seu perfil.</p>
 
+                <!-- Contraceptive Quiz Card -->
+                <div class="quiz-card">
+                    <div id="quiz-start-card">
+                        <h3 class="quiz-title">Quiz: Qual Método Contraceptivo combina com você?</h3>
+                        <p class="quiz-desc">Responda a 4 perguntas simples sobre suas preferências e rotina para descobrir o perfil de contraceptivo que se alinha melhor com seu estilo de vida.</p>
+                        <button id="quiz-start-btn" class="btn btn-primary">Iniciar Quiz</button>
+                    </div>
+                    
+                    <div id="quiz-question-card" class="quiz-question-container">
+                        <h4 id="quiz-q-title" class="quiz-question-title">Carregando pergunta...</h4>
+                        <div id="quiz-q-options" class="quiz-options">
+                            <!-- Options will be injected here -->
+                        </div>
+                    </div>
+                    
+                    <div id="quiz-result-card" class="quiz-result-container">
+                        <span class="quiz-result-badge">Resultado Sugerido</span>
+                        <h3 id="res-quiz-title" class="quiz-result-title">Perfil Ideal</h3>
+                        <p id="res-quiz-desc" class="quiz-result-desc">Carregando resultado...</p>
+                        <div id="res-quiz-recs" class="quiz-recommendations">
+                            <!-- Recommended items injected here -->
+                        </div>
+                        <button id="quiz-reset-btn" class="btn btn-secondary btn-sm">Refazer Quiz</button>
+                    </div>
+                </div>
+
                 <h2>1. Métodos de Longa Duração (LARC)</h2>
                 <p>Os métodos conhecidos como LARC (Long-Acting Reversible Contraception) são os favoritos de quem busca
                     praticidade, pois não dependem da memória diária da paciente.</p>
@@ -128,6 +149,91 @@
                     <li><strong>Diafragma:</strong> Uma barreira de silicone inserida
                         antes da relação. Menos comum hoje em dia, mas ainda uma opção para quem evita hormônios.</li>
                 </ul>
+
+                <!-- Comparator Section -->
+                <div class="comparator-section">
+                    <h3 class="comparator-title">Comparador de Métodos Contraceptivos</h3>
+                    <p style="text-align: center; color: var(--color-text-light); margin-bottom: 1.5rem;">Use os filtros abaixo para comparar a eficácia teórica (uso perfeito) e a eficácia real (uso típico) de cada método.</p>
+                    
+                    <div class="comparator-filters">
+                        <button class="filter-btn active" data-filter="all">Todos os Métodos</button>
+                        <button class="filter-btn" data-filter="hormonal">Apenas Hormonais</button>
+                        <button class="filter-btn" data-filter="non-hormonal">Não Hormonais</button>
+                        <button class="filter-btn" data-filter="larc">Longa Duração (LARC)</button>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Método</th>
+                                    <th>Tipo</th>
+                                    <th>Eficácia (Perfeito)</th>
+                                    <th>Eficácia (Típico)</th>
+                                    <th>Duração</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr data-type="hormonal" data-larc="true">
+                                    <td><strong>Implante Subdérmico</strong></td>
+                                    <td><span class="badge-type hormonal">Hormonal</span></td>
+                                    <td><span class="efficacy-value perfect">99.9%</span></td>
+                                    <td><span class="efficacy-value typical">99.9%</span></td>
+                                    <td>Até 3 anos</td>
+                                </tr>
+                                <tr data-type="hormonal" data-larc="true">
+                                    <td><strong>DIU Hormonal (Mirena)</strong></td>
+                                    <td><span class="badge-type hormonal">Hormonal</span></td>
+                                    <td><span class="efficacy-value perfect">99.8%</span></td>
+                                    <td><span class="efficacy-value typical">99.8%</span></td>
+                                    <td>Até 5 anos</td>
+                                </tr>
+                                <tr data-type="non-hormonal" data-larc="true">
+                                    <td><strong>DIU de Cobre</strong></td>
+                                    <td><span class="badge-type non-hormonal">Não Hormonal</span></td>
+                                    <td><span class="efficacy-value perfect">99.4%</span></td>
+                                    <td><span class="efficacy-value typical">99.2%</span></td>
+                                    <td>Até 10 anos</td>
+                                </tr>
+                                <tr data-type="hormonal" data-larc="false">
+                                    <td><strong>Injeção Anticoncepcional</strong></td>
+                                    <td><span class="badge-type hormonal">Hormonal</span></td>
+                                    <td><span class="efficacy-value perfect">99.8%</span></td>
+                                    <td><span class="efficacy-value typical">94.0%</span></td>
+                                    <td>Mensal/Trimestral</td>
+                                </tr>
+                                <tr data-type="hormonal" data-larc="false">
+                                    <td><strong>Pílula Anticoncepcional</strong></td>
+                                    <td><span class="badge-type hormonal">Hormonal</span></td>
+                                    <td><span class="efficacy-value perfect">99.7%</span></td>
+                                    <td><span class="efficacy-value typical">91.0%</span></td>
+                                    <td>Diário</td>
+                                </tr>
+                                <tr data-type="hormonal" data-larc="false">
+                                    <td><strong>Anel Vaginal</strong></td>
+                                    <td><span class="badge-type hormonal">Hormonal</span></td>
+                                    <td><span class="efficacy-value perfect">99.7%</span></td>
+                                    <td><span class="efficacy-value typical">91.0%</span></td>
+                                    <td>Mensal (3 semanas)</td>
+                                </tr>
+                                <tr data-type="non-hormonal" data-larc="false">
+                                    <td><strong>Preservativo Masculino</strong></td>
+                                    <td><span class="badge-type non-hormonal">Não Hormonal</span></td>
+                                    <td><span class="efficacy-value perfect">98.0%</span></td>
+                                    <td><span class="efficacy-value typical">82.0%</span></td>
+                                    <td>Uso único</td>
+                                </tr>
+                                <tr data-type="non-hormonal" data-larc="false">
+                                    <td><strong>Diafragma</strong></td>
+                                    <td><span class="badge-type non-hormonal">Não Hormonal</span></td>
+                                    <td><span class="efficacy-value perfect">94.0%</span></td>
+                                    <td><span class="efficacy-value typical">88.0%</span></td>
+                                    <td>Uso único</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
 
                 <h2>4. O que considerar antes de escolher?</h2>
                 <p>Para decidir, faça-se as seguintes perguntas:</p>

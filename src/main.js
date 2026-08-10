@@ -3,6 +3,8 @@ import './css/reset.css'
 import './css/typography.css'
 import './css/layout.css'
 import './css/components.css'
+import './ads-loader.js'
+import './global-ui.js'
 import { renderHeader, renderFooter, renderAboutSection } from './components.js'
 
 document.querySelector('#app').innerHTML = `
@@ -12,6 +14,7 @@ document.querySelector('#app').innerHTML = `
         <div class="ad-slot"></div>
 
         <section class="hero text-center">
+            <span class="hero-badge">✨ Portal de Saúde & Bem-Estar</span>
             <h1 class="hero-title">Saúde Feminina com Acolhimento e Ciência</h1>
             <p class="hero-subtitle">
                 Informação segura sobre contracepção, ciclo menstrual e bem-estar íntimo. 
@@ -27,6 +30,7 @@ document.querySelector('#app').innerHTML = `
             <div class="category-grid">
                 <article class="card">
                     <div class="card-image card-image-pink">
+                        <span class="card-tag">Planejamento</span>
                         <span class="card-icon">💊</span>
                     </div>
                     <div class="card-content">
@@ -38,6 +42,7 @@ document.querySelector('#app').innerHTML = `
 
                 <article class="card">
                     <div class="card-image card-image-peach">
+                        <span class="card-tag">Autoconhecimento</span>
                         <span class="card-icon">📅</span>
                     </div>
                     <div class="card-content">
@@ -49,6 +54,7 @@ document.querySelector('#app').innerHTML = `
 
                 <article class="card">
                     <div class="card-image card-image-lavender">
+                        <span class="card-tag">Prevenção</span>
                         <span class="card-icon">🌸</span>
                     </div>
                     <div class="card-content">
@@ -60,6 +66,7 @@ document.querySelector('#app').innerHTML = `
 
                 <article class="card">
                     <div class="card-image card-image-yellow">
+                        <span class="card-tag">Maternidade</span>
                         <span class="card-icon">👶</span>
                     </div>
                     <div class="card-content">
@@ -70,6 +77,7 @@ document.querySelector('#app').innerHTML = `
                 </article>
             </div>
         </section>
+
 
         <div class="ad-slot" style="margin-top: 4rem;"></div>
 
